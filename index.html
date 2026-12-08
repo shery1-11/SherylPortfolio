@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mara Lindqvist — Design Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --accent: #00b3eb;
+    --ink: #141414;
+    --muted: #8a8a8a;
+    --ph: #ececec;
+    --paper: #ffffff;
+    --cols: 7;
+    --gap: 12px;
+    --serif: "Newsreader", Georgia, serif;
+    --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--paper); }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+
+  /* ---------- Master grid ---------- */
+  .page {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    column-gap: var(--gap);
+    padding: 0 var(--gap);
+    min-height: 100vh;
+  }
+  .title {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    position: sticky;
+    top: 0;
+    padding-top: 40px;
+  }
+  .title h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(22px, 2vw, 30px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  main {
+    grid-column: 3 / 6;
+    grid-row: 1;
+    padding: 40px 0 120px;
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+
+  nav {
+    grid-column: 6;
+    grid-row: 1;
+    align-self: start;
+    position: sticky;
+    top: 0;
+    padding-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  nav button {
+    font: inherit;
+    font-size: 14px;
+    background: transparent;
+    color: var(--ink);
+    border: 0;
+    padding: 2px 0;
+    cursor: pointer;
+    text-align: left;
+    text-decoration: none;
+    transition: color .15s;
+  }
+  nav button[aria-current="page"],
+  nav button:hover,
+  nav button:active,
+  nav button:focus-visible {
+    color: var(--accent);
+    outline: none;
+  }
+
+  [hidden] { display: none !important; }
+
+  /* ---------- Work page ---------- */
+  .work {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3mm;
+  }
+  .project {
+    position: relative;
+    display: block;
+    max-width: 100%;
+    outline: none;
+  }
+  /* Bar sits inside the 3mm gap so it never changes the spacing between images */
+  .project::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 4px;
+    background: transparent;
+    transition: background-color .15s;
+  }
+  .project:hover::after,
+  .project:focus-visible::after { background: var(--accent); }
+
+  .ph {
+    background: var(--ph);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- About page ---------- */
+  .about { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+  .portrait { grid-column: 1; aspect-ratio: 3 / 4; }
+  .contact {
+    grid-column: 2 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .contact dt { color: var(--muted); }
+  .contact a { text-underline-offset: 3px; }
+  .contact a:hover { color: var(--accent); }
+
+  .bio {
+    grid-column: 1 / -1;
+    margin-top: 10mm;
+    font-size: 15px;
+    line-height: 1.2;
+    max-width: 60ch;
+    text-wrap: pretty;
+  }
+
+  .section { grid-column: 1 / -1; margin-top: 10mm; }
+  .section h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 19px;
+    line-height: 1.1;
+  }
+  .entries { list-style: none; margin-top: 3mm; display: flex; flex-direction: column; gap: 24px; }
+  .entry { display: flex; align-items: center; gap: 1in; }
+  .logo {
+    width: 48px;
+    height: 48px;
+    flex: none;
+    background: var(--ph);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--muted);
+  }
+  .entry p:last-child { color: var(--muted); }
+
+  /* ---------- Column guide (press G) ---------- */
+  .guide {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    column-gap: var(--gap);
+    padding: 0 var(--gap);
+    pointer-events: none;
+    z-index: 10;
+  }
+  .guide div {
+    background: rgba(0, 179, 235, .07);
+    border-inline: 3px solid rgba(0, 179, 235, .35);
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--accent);
+    padding: 8px 6px;
+    font-size: 13px;
+  }
+
+  /* ---------- Small screens ---------- */
+  @media (max-width: 760px) {
+    .page { grid-template-columns: 1fr 1fr; row-gap: 32px; }
+    .title, nav { position: static; padding-top: 24px; }
+    .title { grid-column: 1; }
+    nav { grid-column: 2; align-items: flex-end; }
+    main { grid-column: 1 / -1; grid-row: 2; padding-top: 0; grid-template-columns: 1fr 1fr; }
+    .about { grid-template-columns: 1fr 1fr; column-gap: var(--gap); }
+    .project { width: 100% !important; }
+    .entry { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="title">
+      <h1>Mara Lindqvist</h1>
+    </header>
+
+    <main>
+      <!-- WORK -->
+      <section class="work" id="work" aria-label="Selected work">
+        <figure class="project" tabindex="0" style="width:100%">
+          <div class="ph" role="img" aria-label="Halden Type Foundry (placeholder)" style="aspect-ratio:16/10">1600 × 1000</div>
+        </figure>
+        <figure class="project" tabindex="0" style="width:58%">
+          <div class="ph" role="img" aria-label="Nordlys Records (placeholder)" style="aspect-ratio:4/5">800 × 1000</div>
+        </figure>
+        <figure class="project" tabindex="0" style="width:82%">
+          <div class="ph" role="img" aria-label="Kaffebar Signage (placeholder)" style="aspect-ratio:3/2">1200 × 800</div>
+        </figure>
+        <figure class="project" tabindex="0" style="width:40%">
+          <div class="ph" role="img" aria-label="Field Notes App (placeholder)" style="aspect-ratio:1/1">600 × 600</div>
+        </figure>
+        <figure class="project" tabindex="0" style="width:100%">
+          <div class="ph" role="img" aria-label="Arkitektur Biennale (placeholder)" style="aspect-ratio:21/9">2100 × 900</div>
+        </figure>
+        <figure class="project" tabindex="0" style="width:66%">
+          <div class="ph" role="img" aria-label="Grå Press Books (placeholder)" style="aspect-ratio:3/4">900 × 1200</div>
+        </figure>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="about" id="about" aria-label="About" hidden>
+        <div class="ph portrait" role="img" aria-label="Portrait of Mara Lindqvist (placeholder)">Portrait</div>
+
+        <dl class="contact">
+          <div><dd>Providence, Rhode Island</dd>Taipei, Taiwan</div>
+          <div><dd><a href="sheryl.lee.tw@gmail.com">sheryl.lee.tw@gmail.com</a></dd></div>
+          <div><dd><a id="resume" href="#" download="Mara-Lindqvist-Resume.txt">Download (PDF)</a></dd></div>
+        </dl>
+
+        <p class="bio">
+          I am Sheryl Lee, who is currently studying Graphic Design at the Rhode Island Schoolof Design (RISD), Class of 2027. I am a graphic designer and illustrator. My interests are dedicated to producing designs with unique and unconventional approaches. My practice focus on the unconventional design approachs by combining analog and digital mediums, I believe two together can expand the possibility of visual representation.
+        </p>
+
+        <div class="section">
+          <h2>Experience</h2>
+          <ul class="entries">
+            <li class="entry">
+              <div class="logo" aria-hidden="true">S</div>
+              <div><p>Studio Sundberg</p><p>Senior Designer, 2022 — Present</p></div>
+            </li>
+            <li class="entry">
+              <div class="logo" aria-hidden="true">N</div>
+              <div><p>Norrland Digital</p><p>Product Designer, 2019 — 2022</p></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2>Education</h2>
+          <ul class="entries">
+            <li class="entry">
+              <div class="logo" aria-hidden="true">K</div>
+              <div><p>Royal Danish Academy</p><p>MA Visual Communication, 2017 — 2019</p></div>
+            </li>
+            <li class="entry">
+              <div class="logo" aria-hidden="true">B</div>
+              <div><p>Beckmans College of Design</p><p>BA Graphic Design, 2014 — 2017</p></div>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <nav aria-label="Categories">
+      <button type="button" data-page="about">About</button>
+      <button type="button" data-page="work" aria-current="page">Work</button>
+    </nav>
+  </div>
+
+  <div class="guide" id="guide" hidden aria-hidden="true"></div>
+
+<script>
+  const pages = { work: document.getElementById('work'), about: document.getElementById('about') };
+  const buttons = document.querySelectorAll('nav button');
+
+  function show(name) {
+    if (!pages[name]) name = 'work';
+    Object.entries(pages).forEach(([k, el]) => (el.hidden = k !== name));
+    buttons.forEach(b => {
+      if (b.dataset.page === name) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
+    window.scrollTo({ top: 0 });
+  }
+  buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.page)));
+  show('work');
+
+  document.getElementById('resume').href =
+    'data:text/plain;charset=utf-8,' + encodeURIComponent('Mara Lindqvist - Resume (placeholder)\nReplace this link with your PDF.');
+
+  const guide = document.getElementById('guide');
+  const cols = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cols'));
+  for (let i = 1; i <= cols; i++) {
+    const d = document.createElement('div');
+    d.textContent = 'Column ' + i;
+    guide.appendChild(d);
+  }
+  addEventListener('keydown', e => {
+    if (e.key.toLowerCase() === 'g' && !e.metaKey && !e.ctrlKey) guide.hidden = !guide.hidden;
+  });
+</script>
+</body>
+</html>
